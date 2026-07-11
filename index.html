@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini 3.5 Flash 最新指南：特性、价格与 API</title>
+  <meta name="description" content="Gemini 3.5 Flash 中文指南：GA 状态、1M 上下文、65K 输出、Thinking Levels、Agent 与编码能力、工具支持、API 价格及 Live Translate。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://xianyu110.github.io/gemini3.5/">
+  <meta property="og:title" content="Gemini 3.5 Flash 最新指南">
+  <meta property="og:description" content="核对 Gemini 3.5 Flash 官方能力、价格、迁移提示与 Live Translate 状态。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xianyu110.github.io/gemini3.5/">
+  <meta property="og:image" content="https://xianyu110.github.io/gemini3.5/assets/gemini-35-flash.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Gemini 3.5 Flash 最新指南：特性、价格与 API",
+    "dateModified": "2026-07-11",
+    "inLanguage": "zh-CN",
+    "mainEntityOfPage": "https://xianyu110.github.io/gemini3.5/",
+    "about": ["Gemini 3.5 Flash", "Gemini API", "Gemini 3.5 Live Translate"]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="主要导航">
+      <a class="brand" href="#top">Gemini 3.5 Guide</a>
+      <div class="nav-links">
+        <a href="#models">模型</a>
+        <a href="#thinking">Thinking</a>
+        <a href="#pricing">价格</a>
+        <a href="#sources">来源</a>
+      </div>
+      <a class="button compact" href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">打开 AI Studio</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-background" src="assets/gemini-io-hero.png" alt="Google I/O 2026 Gemini 发布会现场" fetchpriority="high">
+      <div class="container hero-content">
+        <p class="eyebrow">2026-07-11 · 官方资料校正版</p>
+        <h1 id="hero-title">Gemini 3.5 Flash 已 GA：为 Agent、编码与长周期任务而生</h1>
+        <p class="hero-copy">Google 将它定义为最智能的 Flash 模型。1M 输入上下文、65K 最大输出、四档思考强度、跨轮思维保留，以及可组合的搜索、代码执行和函数调用。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">在 AI Studio 体验</a>
+          <a class="button secondary" href="https://geminiai.asia/list/#/home" target="_blank" rel="noopener noreferrer nofollow">国内体验入口</a>
+        </div>
+        <dl class="hero-metrics">
+          <div><dt>输入上下文</dt><dd>1,048,576</dd></div>
+          <div><dt>最大输出</dt><dd>65,536</dd></div>
+          <div><dt>标准输入</dt><dd>$1.50 / 1M</dd></div>
+          <div><dt>标准输出</dt><dd>$9.00 / 1M</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="status-band">
+      <div class="container status-layout">
+        <div>
+          <span class="status-mark">GA</span>
+          <h2>稳定、可用于规模化生产</h2>
+        </div>
+        <p>官方模型 ID 为 <code>gemini-3.5-flash</code>。截至本页更新，Google 官方模型目录尚未提供公开可用的 Gemini 3.5 Pro，不应将第三方发布日期或跑分写成官方事实。</p>
+      </div>
+    </section>
+
+    <section class="section" id="models">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">MODEL STATUS</p>
+            <h2>Gemini 3.5 当前两条产品线</h2>
+          </div>
+          <div class="segmented" role="tablist" aria-label="选择模型">
+            <button class="segment active" type="button" role="tab" aria-selected="true" aria-controls="flash-panel" data-model="flash">3.5 Flash</button>
+            <button class="segment" type="button" role="tab" aria-selected="false" aria-controls="translate-panel" data-model="translate">Live Translate</button>
+          </div>
+        </div>
+
+        <article class="model-panel active" id="flash-panel" data-panel="flash">
+          <div class="model-copy">
+            <span class="model-state stable">GA · Stable</span>
+            <h3>Gemini 3.5 Flash</h3>
+            <div class="model-id-row">
+              <code>gemini-3.5-flash</code>
+              <button class="copy-button" type="button" data-copy="gemini-3.5-flash">复制</button>
+            </div>
+            <p>面向高强度 Agent 执行、编码、原型探索和长周期多步骤工作流。支持文本、图片、视频、音频和 PDF 输入，输出文本。</p>
+          </div>
+          <dl class="spec-grid">
+            <div><dt>输入</dt><dd>文本 / 图片 / 视频 / 音频 / PDF</dd></div>
+            <div><dt>输出</dt><dd>文本</dd></div>
+            <div><dt>Context</dt><dd>1,048,576 tokens</dd></div>
+            <div><dt>Max output</dt><dd>65,536 tokens</dd></div>
+            <div><dt>知识截止</dt><dd>2025 年 1 月</dd></div>
+            <div><dt>生产推理</dt><dd>Standard / Batch / Flex / Priority</dd></div>
+          </dl>
+        </article>
+
+        <article class="model-panel" id="translate-panel" data-panel="translate" hidden>
+          <div class="model-copy">
+            <span class="model-state preview">Preview</span>
+            <h3>Gemini 3.5 Live Translate</h3>
+            <div class="model-id-row">
+              <code>gemini-3.5-live-translate-preview</code>
+              <button class="copy-button" type="button" data-copy="gemini-3.5-live-translate-preview">复制</button>
+            </div>
+            <p>低延迟语音到语音实时翻译，支持 70+ 语言和双向对话。输出包含自然语音与文本转录；仍处于 Preview。</p>
+          </div>
+          <dl class="spec-grid">
+            <div><dt>输入</dt><dd>语音</dd></div>
+            <div><dt>输出</dt><dd>翻译语音 + 文本转录</dd></div>
+            <div><dt>Context</dt><dd>131,072 tokens</dd></div>
+            <div><dt>Max output</dt><dd>65,536 tokens</dd></div>
+            <div><dt>接口</dt><dd>Live API</dd></div>
+            <div><dt>状态</dt><dd>Preview，不等同于 Flash GA</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section alternate">
+      <div class="container">
+        <div class="section-head simple">
+          <div>
+            <p class="section-label">WHAT CHANGED</p>
+            <h2>真正影响开发方式的六项升级</h2>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><span>01</span><h3>并行 Agent 执行</h3><p>适合子 Agent 部署、任务拆分、快速验证和持续工具循环。</p></article>
+          <article class="feature-card"><span>02</span><h3>编码与原型探索</h3><p>在迭代编码中测试多条路径，动态比较实现并回收结果。</p></article>
+          <article class="feature-card"><span>03</span><h3>跨轮思维保留</h3><p>保留 thought signatures 后，可延续中间推理，改善调试与重构。</p></article>
+          <article class="feature-card"><span>04</span><h3>组合工具调用</h3><p>Google Search、URL Context、代码执行与自定义函数可在同一请求使用。</p></article>
+          <article class="feature-card"><span>05</span><h3>多模态函数结果</h3><p>函数响应可以携带图片、音频等媒体，而不只返回纯文本。</p></article>
+          <article class="feature-card"><span>06</span><h3>生产级推理选项</h3><p>支持 Batch、Flex、Priority、Context Caching 与标准在线请求。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="thinking">
+      <div class="container thinking-layout">
+        <div class="thinking-intro">
+          <p class="section-label">THINKING LEVELS</p>
+          <h2>默认从 high 调整为 medium</h2>
+          <p>Google 建议大多数任务从 <code>medium</code> 开始。降低等级可以减少延迟、成本和不必要的工具调用；困难代码、数学和 Agent 任务再切到 <code>high</code>。</p>
+        </div>
+        <div class="thinking-list">
+          <article><strong>minimal</strong><span>简单问答、聊天和轻量工具调用，速度优先。</span></article>
+          <article><strong>low</strong><span>更少步骤的代码与 Agent 任务，兼顾质量和成本。</span></article>
+          <article class="recommended"><strong>medium</strong><span>默认推荐。适合大多数复杂编码、分析与 Agent 工作。</span></article>
+          <article><strong>high</strong><span>困难推理、数学、复杂代码和长工具链，允许扩展思考。</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tools-band">
+      <div class="container tools-layout">
+        <div>
+          <p class="section-label">TOOL MATRIX</p>
+          <h2>一个请求内组合内置工具与自定义函数</h2>
+          <p>模型规格页列出了搜索、地图、文件、代码、URL 和函数调用支持。Computer Use 当前标为 Preview，接入前应按所用 API 和最新模型页复核。</p>
+        </div>
+        <ul class="tool-list">
+          <li>Google Search Grounding</li>
+          <li>Google Maps Grounding</li>
+          <li>File Search</li>
+          <li>Code Execution</li>
+          <li>URL Context</li>
+          <li>Function Calling</li>
+          <li>Structured Outputs</li>
+          <li>Computer Use · Preview</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head simple">
+          <div>
+            <p class="section-label">API PRICING</p>
+            <h2>按吞吐、延迟和成本选择推理模式</h2>
+          </div>
+          <p class="pricing-note">美元 / 100 万 tokens；输出价包含 thinking tokens。</p>
+        </div>
+        <div class="pricing-table" role="table" aria-label="Gemini 3.5 Flash API 价格">
+          <div class="pricing-row header" role="row"><span>模式</span><span>输入</span><span>输出</span><span>适合场景</span></div>
+          <div class="pricing-row" role="row"><strong>Standard</strong><span>$1.50</span><span>$9.00</span><span>常规在线应用</span></div>
+          <div class="pricing-row" role="row"><strong>Batch</strong><span>$0.75</span><span>$4.50</span><span>异步批量任务</span></div>
+          <div class="pricing-row" role="row"><strong>Flex</strong><span>$0.75</span><span>$4.50</span><span>可容忍调度延迟</span></div>
+          <div class="pricing-row priority" role="row"><strong>Priority</strong><span>$2.70</span><span>$16.20</span><span>低延迟和优先容量</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="migration-band">
+      <div class="container migration-layout">
+        <div>
+          <p class="section-label">MIGRATION</p>
+          <h2>从 Gemini 3 Flash Preview 迁移</h2>
+        </div>
+        <ul>
+          <li>模型名更新为 <code>gemini-3.5-flash</code>。</li>
+          <li>升级到 <code>google-genai</code> SDK v2.0.0 或更高版本。</li>
+          <li>重新测试默认 thinking level 从 high 变为 medium 后的质量与成本。</li>
+          <li>传递完整、未修改的会话历史和 thought signatures。</li>
+          <li>关注跨轮思维保留带来的 token 用量变化。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="container sources-layout">
+        <div>
+          <p class="section-label">PRIMARY SOURCES</p>
+          <h2>官方资料与事实边界</h2>
+          <p>本页不使用泄漏跑分证明 Gemini 3.5 Pro 已发布。价格、限额和 Preview 功能会变化，生产接入前应再次核对。</p>
+        </div>
+        <div class="source-list">
+          <a href="https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.5" target="_blank" rel="noopener noreferrer"><span>新特性与迁移指南</span><small>Google AI for Developers</small></a>
+          <a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash" target="_blank" rel="noopener noreferrer"><span>Gemini 3.5 Flash 规格</span><small>模型能力与限制</small></a>
+          <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer"><span>Gemini API 定价</span><small>Standard / Batch / Flex / Priority</small></a>
+          <a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.5-live-translate-preview" target="_blank" rel="noopener noreferrer"><span>Live Translate 规格</span><small>Preview 实时语音翻译</small></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section">
+      <div class="container">
+        <p class="section-label">FAQ</p>
+        <h2>常见问题</h2>
+        <div class="faq-list">
+          <details open><summary>Gemini 3.5 Flash 已正式发布吗？</summary><p>是。Google 官方将其标记为 GA、Stable，并说明可用于规模化生产。</p></details>
+          <details><summary>Gemini 3.5 Pro 已经公开可用吗？</summary><p>截至 2026 年 7 月 11 日，本页检查的官方模型目录尚未列出公开可用的 Gemini 3.5 Pro。第三方发布日期和跑分应视为传闻。</p></details>
+          <details><summary>为什么输出价格包含 thinking tokens？</summary><p>模型的中间思考也会计入输出计费。提高 thinking level 通常会增加质量，同时可能增加延迟和费用。</p></details>
+          <details><summary>它支持最新网络信息吗？</summary><p>模型知识截止为 2025 年 1 月。需要更新信息时，应启用 Google Search Grounding 并核对来源。</p></details>
+          <details><summary>Live Translate 可以用于生产吗？</summary><p>它目前仍是 Preview。适合测试实时语音翻译，但生产使用需评估版本变化、地区和配额风险。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-layout">
+        <div>
+          <h2>先用真实任务验证 thinking、工具与成本</h2>
+          <p>从 medium 开始，记录 token、工具调用和完成质量，再决定是否切换 low、high 或批处理模式。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="button primary" href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">打开 Google AI Studio</a>
+          <a class="button secondary" href="https://geminiai.asia/list/#/home" target="_blank" rel="noopener noreferrer nofollow">国内体验入口</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-layout">
+      <p>独立中文指南，非 Google 官方页面。Gemini 与相关商标归其权利人所有。</p>
+      <p>&copy; <span data-year></span> Gemini 3.5 Guide</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

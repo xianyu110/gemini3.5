@@ -1,5 +1,63 @@
 # 刚刚Gemini 3.5 发布，国内直接使用！
 
+> 官方状态校正：2026 年 7 月 11 日（Asia/Shanghai）
+
+## Gemini 3.5 最新官方结论
+
+Google 已将 **Gemini 3.5 Flash** 标记为 GA、稳定并可用于规模化生产。当前官方模型 ID 是 `gemini-3.5-flash`。截至本次更新，Google 官方模型目录尚未列出可公开使用的 Gemini 3.5 Pro，因此本文不会把第三方流传的发布日期或跑分当作已确认事实。
+
+### 核心规格
+
+| 项目 | Gemini 3.5 Flash |
+| --- | --- |
+| 状态 | GA / Stable |
+| 输入 | 文本、图片、视频、音频、PDF |
+| 输出 | 文本 |
+| 输入上下文 | 1,048,576 tokens |
+| 最大输出 | 65,536 tokens |
+| Thinking | `minimal`、`low`、`medium`（默认）、`high` |
+| 工具 | Search Grounding、Maps Grounding、File Search、Code Execution、URL Context、Function Calling |
+| API | Interactions API、GenerateContent API、Batch、Flex、Priority |
+| 知识截止 | 2025 年 1 月；更新信息应使用 Search Grounding |
+
+### 这次真正值得关注的新特性
+
+- **Agent 与编码优先**：支持子 Agent 部署、快速 Agent 循环、迭代编码与长周期多步骤任务。
+- **跨轮思维保留**：对话历史包含 thought signatures 时，可延续中间推理上下文，改善调试和重构等任务。
+- **四档思考强度**：`minimal` 优先速度，`low` 兼顾延迟和质量，`medium` 适合大多数复杂任务，`high` 用于困难代码、数学和 Agent 工作。
+- **组合工具调用**：同一次请求可以组合 Google Search、URL Context、代码执行和自定义函数。
+- **多模态函数结果**：函数返回值可以包含图片、音频等媒体内容。
+- **生产推理选项**：支持 Standard、Batch、Flex、Priority 与 Context Caching。
+
+### 官方价格（每 100 万 tokens）
+
+| 模式 | 输入 | 输出（含 thinking tokens） |
+| --- | ---: | ---: |
+| Standard | $1.50 | $9.00 |
+| Batch | $0.75 | $4.50 |
+| Flex | $0.75 | $4.50 |
+| Priority | $2.70 | $16.20 |
+
+Context Caching 输入价格为 Standard $0.15、Batch $0.075、Flex $0.08、Priority $0.27 / 100 万 tokens；存储价格当前为 $1.00 / 100 万 tokens / 小时。价格与限额可能变化，生产接入前请复核官方页面。
+
+### Gemini 3.5 Live Translate
+
+`gemini-3.5-live-translate-preview` 是低延迟语音到语音实时翻译模型，支持 70+ 语言。输入为语音，输出为翻译语音和文本转录；输入上限 131,072 tokens，输出上限 65,536 tokens。它仍是 Preview，不应与 GA 的 Gemini 3.5 Flash 混为一谈。
+
+### 官方来源
+
+- [Gemini 3.5 Flash 新特性与迁移指南](https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.5)
+- [Gemini 3.5 Flash 模型规格](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash)
+- [Gemini API 定价](https://ai.google.dev/gemini-api/docs/pricing)
+- [Gemini 3.5 Live Translate 模型规格](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-live-translate-preview)
+- [Google AI Studio](https://aistudio.google.com/)
+
+GitHub Pages：https://xianyu110.github.io/gemini3.5/
+
+---
+
+以下保留原 Google I/O 2026 长文、图片与观点，作为发布背景材料；涉及具体模型能力时，以上方官方校正版为准。
+
 Google I/O 2026 开完之后，我最大的感受是：**Google 终于把自己手里的牌摊开了。**
 
 过去半年，AI 圈的注意力经常被 OpenAI、Anthropic、xAI、国内视频模型抢走，但 Google 真正可怕的地方，从来不是单点模型能力，而是它可以把模型塞进搜索、地图、YouTube、Gmail、Docs、Android、Cloud 和硬件里。
