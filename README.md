@@ -68,7 +68,7 @@ Google I/O 2026 开完之后，我最大的感受是：**Google 终于把自己�
 
 国内想直接体验 Gemini 的，可以用这个入口：
 
-**国内使用 Gemini：** [https://geminiai.asia/list/#/home](https://geminiai.asia/list/#/home)
+**国内使用 Gemini：** [https://gemini-ultra.top/list/#/home](https://gemini-ultra.top/list/#/home)
 
 ![国内使用 Gemini 二维码](https://upload.maynor1024.live/file/1779237167170_geminiai-domestic-link.png)
 
@@ -506,7 +506,7 @@ TPU 也到了第八代。
 
 国内想直接使用 Gemini，可以从这里进入：
 
-**国内使用 Gemini：** [https://geminiai.asia/list/#/home](https://geminiai.asia/list/#/home)
+**国内使用 Gemini：** [https://gemini-ultra.top/list/#/home](https://gemini-ultra.top/list/#/home)
 
 ![国内使用 Gemini 二维码](https://upload.maynor1024.live/file/1779237167170_geminiai-domestic-link.png)
 
